@@ -1,0 +1,36 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+:focus-visible { outline: 3px solid #0b6983; outline-offset: 3px; }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-6; }
+  .h2 { @apply font-display text-4xl font-extrabold leading-none md:text-5xl; }
+  .btn { @apply inline-block rounded-full border-2 border-deep px-6 py-3 text-sm font-bold uppercase; }
+  .btn-primary { @apply btn bg-deep text-white hover:bg-navy; }
+  .btn-outline { @apply btn text-deep hover:bg-soft; }
+  .card { @apply rounded-xl border border-neutral-200 bg-white p-7; }
+}
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(-2%, 1.5%, 0) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .drift { animation: none; } }
+.draw { stroke-dasharray: 1; animation: draw 3.5s ease-in-out infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.float { animation: float 3s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-5px); } }
+.beat { animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .draw, .float, .beat { animation: none; stroke-dasharray: none; } }
+.grid-bg { background-image: linear-gradient(#e3eff5 1px, transparent 1px), linear-gradient(90deg, #e3eff5 1px, transparent 1px); background-size: 72px 72px; }
+.icon3d { display: inline-block; perspective: 300px; }
+.icon3d > span { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: turn 6s ease-in-out infinite alternate; }
+.icon3d svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes turn { from { transform: rotateX(6deg) rotateY(-18deg); } to { transform: rotateX(-4deg) rotateY(18deg); } }
+.flow { stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+html[data-paused] * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .icon3d > span, .flow { animation: none; } }
+.bob { animation: bob 3.5s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .bob { animation: none; } }
+.packet { stroke-dasharray: .14 2; animation: packet 2.1s linear infinite; }
+@keyframes packet { from { stroke-dashoffset: .14; } to { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .packet { display: none; } }
